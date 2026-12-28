@@ -77,7 +77,7 @@ export default async function Contact() {
         </div>
         <div className="order-1 lg:order-2 lg:pl-20">
           <div className="mx-auto max-w-xs px-2.5 lg:mx-0 lg:max-w-none">
-            <div className="relative aspect-square rotate-0 overflow-hidden rounded-2xl bg-subtle">
+            <div className="relative aspect-square rotate-0 overflow-hidden rounded-2xl">
               {/* No parallax: it needs a taller image than the frame, which
                   would cut the sides off the square crop chosen in Studio. */}
               <Image
