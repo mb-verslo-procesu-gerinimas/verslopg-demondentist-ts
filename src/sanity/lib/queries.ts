@@ -3,6 +3,7 @@ import { type Image } from 'sanity'
 import { groq } from 'next-sanity'
 
 import { client } from '@/sanity/lib/client'
+import { isValidSlug } from '@/sanity/lib/slug'
 
 export type Post = {
   _id: string
@@ -42,7 +43,9 @@ export async function getAllReels(): Promise<Reel[]> {
 
 export async function getAllPosts(): Promise<Post[]> {
   try {
-    return await client.fetch(postsQuery)
+    const posts: Post[] = await client.fetch(postsQuery)
+    // Articles are looked up by slug only, so a malformed one is skipped rather than breaking the build.
+    return posts.filter((post) => isValidSlug(post.slug))
   } catch {
     // Sanity project isn't configured yet, or the request failed; show an empty list instead of crashing.
     return []
@@ -94,7 +97,11 @@ const aboutMeContentQuery = groq`*[_type == "aboutMe"] | order(_updatedAt desc)[
 
 export async function getAllVeikla(): Promise<Veikla[]> {
   try {
-    return await client.fetch(veiklaQuery)
+    const items: Veikla[] = await client.fetch(veiklaQuery)
+    // A malformed slug (e.g. a pasted URL) would break the build; fall back to the _id.
+    return items.map((item) =>
+      isValidSlug(item.slug) ? item : { ...item, slug: item._id },
+    )
   } catch {
     return []
   }

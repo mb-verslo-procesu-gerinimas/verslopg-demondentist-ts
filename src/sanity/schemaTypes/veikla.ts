@@ -1,5 +1,7 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
 
+import { isValidSlug, slugErrorMessage, slugify } from '@/sanity/lib/slug'
+
 export const veiklaType = defineType({
   name: 'veikla',
   title: 'Veikla',
@@ -15,8 +17,11 @@ export const veiklaType = defineType({
       name: 'slug',
       title: 'Nuoroda (slug)',
       type: 'slug',
-      options: { source: 'title', maxLength: 96 },
-      validation: (rule) => rule.required(),
+      options: { source: 'title', maxLength: 96, slugify },
+      validation: (rule) =>
+        rule
+          .required()
+          .custom((value) => isValidSlug(value?.current) || slugErrorMessage),
     }),
     defineField({
       name: 'description',
