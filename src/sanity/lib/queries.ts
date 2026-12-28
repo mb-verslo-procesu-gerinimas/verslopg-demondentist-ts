@@ -71,7 +71,6 @@ export type Veikla = {
 export type AboutMeContent = {
   title?: string
   role?: string
-  license?: string
   body?: PortableTextBlock[]
   image?: Image
 }
@@ -90,7 +89,7 @@ const veiklaBySlugQuery = groq`*[_type == "veikla" && (slug.current == $slug || 
 // The pre-singleton document has a random _id, so match on type: it keeps
 // showing until the "aboutMe" singleton is published, which is then the newest.
 const aboutMeContentQuery = groq`*[_type == "aboutMe"] | order(_updatedAt desc)[0]{
-  title, role, license, body, image
+  title, role, body, image
 }`
 
 export async function getAllVeikla(): Promise<Veikla[]> {

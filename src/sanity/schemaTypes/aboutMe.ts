@@ -22,15 +22,8 @@ export const aboutMeType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: 'license',
-      title: 'Licencijos eilutė',
-      type: 'string',
-      initialValue: 'Licencijos Nr. OPL-04229',
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
       name: 'body',
-      title: 'Tekstas po licencijos eilute',
+      title: 'Tekstas',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
       initialValue: [

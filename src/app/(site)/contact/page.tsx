@@ -5,7 +5,6 @@ import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
 import { Newsletter } from '@/components/Newsletter'
-import { Parallax } from '@/components/Parallax'
 import portraitImage from '@/images/raminta_portrait.jpg'
 import { FacebookIcon, InstagramIcon, MailIcon } from '@/components/SocialIcons'
 import { urlFor } from '@/sanity/lib/image'
@@ -79,20 +78,20 @@ export default async function Contact() {
         <div className="order-1 lg:order-2 lg:pl-20">
           <div className="mx-auto max-w-xs px-2.5 lg:mx-0 lg:max-w-none">
             <div className="relative aspect-square rotate-0 overflow-hidden rounded-2xl bg-subtle ring-1 ring-line">
-              <Parallax speed={0.2} className="absolute inset-x-0 -inset-y-12">
-                <Image
-                  src={
-                    contact.image
-                      ? urlFor(contact.image).width(1024).height(1200).url()
-                      : portraitImage
-                  }
-                  alt="Demonė Dantistė"
-                  sizes="(min-width: 1024px) 32rem, 20rem"
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              </Parallax>
+              {/* No parallax: it needs a taller image than the frame, which
+                  would cut the sides off the square crop chosen in Studio. */}
+              <Image
+                src={
+                  contact.image
+                    ? urlFor(contact.image).width(1024).height(1024).url()
+                    : portraitImage
+                }
+                alt="Demonė Dantistė"
+                sizes="(min-width: 1024px) 32rem, 20rem"
+                fill
+                className="object-cover"
+                priority
+              />
             </div>
           </div>
         </div>

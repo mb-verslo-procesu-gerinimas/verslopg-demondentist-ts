@@ -23,11 +23,8 @@ const aboutMePortableTextComponents: PortableTextComponents = {
 
 export default async function AboutMe() {
   const aboutMeContent = await getAboutMeContent()
-  // Uploaded photos are cropped to the default portrait's shape to keep the layout.
-  const imageWidth = 1024
-  const imageHeight = Math.round(
-    (imageWidth * portraitImage.height) / portraitImage.width,
-  )
+  // Square frame; uploads are cropped around their hotspot, the default with object-cover.
+  const imageSize = 1024
 
   return (
     <Container className="mt-16 sm:mt-32">
@@ -37,16 +34,16 @@ export default async function AboutMe() {
             src={
               aboutMeContent?.image
                 ? urlFor(aboutMeContent.image)
-                    .width(imageWidth)
-                    .height(imageHeight)
+                    .width(imageSize)
+                    .height(imageSize)
                     .url()
                 : portraitImage
             }
-            width={imageWidth}
-            height={imageHeight}
+            width={imageSize}
+            height={imageSize}
             alt="Raminta"
             sizes="(min-width: 1024px) 32rem, 20rem"
-            className="w-full rounded-xl object-cover ring-1 ring-line"
+            className="aspect-square w-full rounded-xl object-cover ring-1 ring-line"
           />
         </div>
         <div className="px-4 lg:px-0">
@@ -55,9 +52,6 @@ export default async function AboutMe() {
           </h1>
           <p className="mt-4 text-center text-base font-medium text-accent lg:text-left">
             {aboutMeContent?.role ?? 'Bendrosios praktikos gydytoja odontologė'}
-          </p>
-          <p className="text-center text-sm text-muted lg:text-left">
-            {aboutMeContent?.license ?? 'Licencijos Nr. OPL-04229'}
           </p>
           <div className="mt-6 space-y-7 text-justify text-base text-body lg:text-left">
             {aboutMeContent?.body && aboutMeContent.body.length > 0 && (
