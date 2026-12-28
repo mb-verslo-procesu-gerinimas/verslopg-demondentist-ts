@@ -7,7 +7,7 @@ import { PortableText } from '@portabletext/react'
 import { Container } from '@/components/Container'
 import { Prose } from '@/components/Prose'
 import { formatDate } from '@/lib/formatDate'
-import { urlFor } from '@/sanity/lib/image'
+import { fitImage } from '@/sanity/lib/image'
 import { getAllVeikla, getVeiklaBySlug } from '@/sanity/lib/queries'
 
 export const revalidate = 60
@@ -65,10 +65,8 @@ export default async function VeiklaPage({
           </header>
           {item.mainImage && (
             <Image
-              src={urlFor(item.mainImage).width(1600).height(900).url()}
+              {...fitImage(item.mainImage, 1600)}
               alt=""
-              width={1600}
-              height={900}
               className="mt-8 rounded-2xl"
             />
           )}

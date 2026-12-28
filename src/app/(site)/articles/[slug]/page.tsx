@@ -7,7 +7,7 @@ import { PortableText, type PortableTextComponents } from '@portabletext/react'
 import { Container } from '@/components/Container'
 import { Prose } from '@/components/Prose'
 import { formatDate } from '@/lib/formatDate'
-import { urlFor } from '@/sanity/lib/image'
+import { fitImage } from '@/sanity/lib/image'
 import { getAllPosts, getPostBySlug } from '@/sanity/lib/queries'
 
 export const revalidate = 60
@@ -34,10 +34,8 @@ const portableTextComponents: PortableTextComponents = {
   types: {
     image: ({ value }) => (
       <Image
-        src={urlFor(value).width(1200).url()}
+        {...fitImage(value, 1200)}
         alt={value.alt ?? ''}
-        width={1200}
-        height={800}
         className="rounded-2xl"
       />
     ),
@@ -79,10 +77,8 @@ export default async function ArticlePage({
           </header>
           {post.mainImage && (
             <Image
-              src={urlFor(post.mainImage).width(1600).height(900).url()}
+              {...fitImage(post.mainImage, 1600)}
               alt=""
-              width={1600}
-              height={900}
               className="mt-8 rounded-2xl"
             />
           )}
