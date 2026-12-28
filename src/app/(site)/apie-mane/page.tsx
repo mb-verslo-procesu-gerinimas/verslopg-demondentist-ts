@@ -43,7 +43,7 @@ export default async function AboutMe() {
             height={imageSize}
             alt="Raminta"
             sizes="(min-width: 1024px) 32rem, 20rem"
-            className="aspect-square w-full rounded-xl object-cover ring-1 ring-line"
+            className="aspect-square w-full rounded-xl object-cover"
           />
         </div>
         <div className="px-4 lg:px-0">
